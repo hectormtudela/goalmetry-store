@@ -1,0 +1,108 @@
+table gold_dm_customer_360_rfm
+	lineageTag: 56e2ea91-dfa7-5373-8b28-2dcf7d898007
+
+	measure Clientes = DISTINCTCOUNT(gold_dm_customer_360_rfm[customer_id])
+		formatString: #,0
+		lineageTag: 54f630b8-b63c-51b5-9e86-15b3f7906d65
+
+	measure 'LTV Total' = SUM(gold_dm_customer_360_rfm[monetary_ltv])
+		formatString: #,0.00 €
+		lineageTag: 4087c190-e4e9-5f55-9226-0a1178fb2d0e
+
+	measure 'LTV Medio' = DIVIDE([LTV Total], [Clientes])
+		formatString: #,0.00 €
+		lineageTag: 23e658c0-f8f3-54a5-a37c-5e78d1c34f65
+
+	measure 'Clientes en Riesgo' = CALCULATE([Clientes], gold_dm_customer_360_rfm[rfm_tier] = "At Risk / Churn")
+		formatString: #,0
+		lineageTag: 1dc5de1d-6aa2-53da-aef5-65ed4fa22cfb
+
+	column customer_id
+		dataType: string
+		lineageTag: 13694d05-b92f-563e-915e-7beb1dd265d3
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column full_name
+		dataType: string
+		lineageTag: 335a47b3-6fd3-57da-9db0-6849a9d8484a
+		summarizeBy: none
+		sourceColumn: full_name
+
+	column city
+		dataType: string
+		lineageTag: 99798e24-4a08-5b4d-b5d9-32f0852048fe
+		summarizeBy: none
+		sourceColumn: city
+
+	column segment
+		dataType: string
+		lineageTag: ba7d4978-970a-587e-81f5-ce198b43d91a
+		summarizeBy: none
+		sourceColumn: segment
+
+	column age
+		dataType: int64
+		formatString: 0
+		lineageTag: c47ad606-3d21-5c53-bdac-ac748c879794
+		summarizeBy: sum
+		sourceColumn: age
+
+	column frequency_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b41738f-e383-50ca-ba60-17e582146aac
+		summarizeBy: sum
+		sourceColumn: frequency_orders
+
+	column monetary_ltv
+		dataType: double
+		lineageTag: 4b5fa972-e182-5585-99c9-d0461f2f3da4
+		summarizeBy: sum
+		sourceColumn: monetary_ltv
+
+	column avg_ticket
+		dataType: double
+		lineageTag: b9aa4a4f-ac5d-58ee-9857-709e0a3a27f3
+		summarizeBy: sum
+		sourceColumn: avg_ticket
+
+	column last_order_date
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 25f3a90c-d6d8-52fd-951e-db75f608ed04
+		summarizeBy: none
+		sourceColumn: last_order_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column customer_on_time_experience_pct
+		dataType: double
+		lineageTag: a87c0c78-decb-5f9e-af02-79f0aa3289e4
+		summarizeBy: sum
+		sourceColumn: customer_on_time_experience_pct
+
+	column recency_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 91b16522-1f1a-5934-9afe-9660eaa7112e
+		summarizeBy: sum
+		sourceColumn: recency_days
+
+	column rfm_tier
+		dataType: string
+		lineageTag: 4c151d46-4e14-5548-baad-7ef62b25dc58
+		summarizeBy: none
+		sourceColumn: rfm_tier
+
+	partition gold_dm_customer_360_rfm = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("jcpfc2htqnpuhi4kdj5ko65jq4-4p24m3g3x4zerjn4ldz5watoqy.datawarehouse.fabric.microsoft.com", "lh_goalmetry_store"),
+				    Datos = Origen{[Schema="dbo",Item="gold_dm_customer_360_rfm"]}[Data]
+				in
+				    Datos
+
+	annotation PBI_ResultType = Table
+

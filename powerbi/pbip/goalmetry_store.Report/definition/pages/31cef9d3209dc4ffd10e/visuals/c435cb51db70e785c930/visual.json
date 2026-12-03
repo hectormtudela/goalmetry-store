@@ -1,0 +1,121 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c435cb51db70e785c930",
+  "position": {
+    "x": 20,
+    "y": 464,
+    "z": 9000,
+    "height": 244,
+    "width": 1240,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_dm_logistics_sla"
+                    }
+                  },
+                  "Property": "city"
+                }
+              },
+              "queryRef": "gold_dm_logistics_sla.city",
+              "nativeQueryRef": "city",
+              "active": true,
+              "displayName": "Ciudad"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_dm_logistics_sla"
+                    }
+                  },
+                  "Property": "carrier"
+                }
+              },
+              "queryRef": "gold_dm_logistics_sla.carrier",
+              "nativeQueryRef": "carrier",
+              "active": true,
+              "displayName": "Transportista"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_dm_logistics_sla"
+                    }
+                  },
+                  "Property": "SLA Entregados %"
+                }
+              },
+              "queryRef": "gold_dm_logistics_sla.SLA Entregados %",
+              "nativeQueryRef": "SLA Entregados %",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_dm_logistics_sla"
+                    }
+                  },
+                  "Property": "Retraso Medio Dias"
+                }
+              },
+              "queryRef": "gold_dm_logistics_sla.Retraso Medio Dias",
+              "nativeQueryRef": "Retraso Medio Dias",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detalle por ciudad y transportista'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

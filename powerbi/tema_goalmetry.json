@@ -1,0 +1,7 @@
+{
+  "name": "Goalmetry",
+  "dataColors": ["#0B6E4F", "#F2A900", "#1F4E79", "#C8102E", "#6B7280", "#2BA37A"],
+  "background": "#FFFFFF",
+  "foreground": "#1F2937",
+  "tableAccent": "#0B6E4F"
+}

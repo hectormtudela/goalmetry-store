@@ -1,0 +1,186 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "b75a0dd62b7ff9c46d2e",
+  "position": {
+    "x": 20,
+    "y": 464,
+    "z": 8000,
+    "height": 244,
+    "width": 772,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_dm_customer_360_rfm"
+                    }
+                  },
+                  "Property": "full_name"
+                }
+              },
+              "queryRef": "gold_dm_customer_360_rfm.full_name",
+              "nativeQueryRef": "full_name",
+              "active": true,
+              "displayName": "Cliente"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_dm_customer_360_rfm"
+                    }
+                  },
+                  "Property": "city"
+                }
+              },
+              "queryRef": "gold_dm_customer_360_rfm.city",
+              "nativeQueryRef": "city",
+              "active": true,
+              "displayName": "Ciudad"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_dm_customer_360_rfm"
+                    }
+                  },
+                  "Property": "rfm_tier"
+                }
+              },
+              "queryRef": "gold_dm_customer_360_rfm.rfm_tier",
+              "nativeQueryRef": "rfm_tier",
+              "active": true,
+              "displayName": "Segmento RFM"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold_dm_customer_360_rfm"
+                        }
+                      },
+                      "Property": "monetary_ltv"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(gold_dm_customer_360_rfm.monetary_ltv)",
+              "nativeQueryRef": "LTV (€)",
+              "displayName": "LTV (€)",
+              "active": true
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold_dm_customer_360_rfm"
+                        }
+                      },
+                      "Property": "recency_days"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(gold_dm_customer_360_rfm.recency_days)",
+              "nativeQueryRef": "Recencia (días)",
+              "displayName": "Recencia (días)",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "gold_dm_customer_360_rfm"
+                      }
+                    },
+                    "Property": "monetary_ltv"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Clientes'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

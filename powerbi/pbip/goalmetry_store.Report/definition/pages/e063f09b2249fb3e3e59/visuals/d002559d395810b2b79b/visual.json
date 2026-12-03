@@ -1,0 +1,113 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "d002559d395810b2b79b",
+  "position": {
+    "x": 20,
+    "y": 464,
+    "z": 9000,
+    "width": 616,
+    "height": 244,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_dm_sales_performance"
+                    }
+                  },
+                  "Property": "city"
+                }
+              },
+              "queryRef": "gold_dm_sales_performance.city",
+              "nativeQueryRef": "city",
+              "active": true,
+              "displayName": "Ciudad"
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_dm_sales_performance"
+                    }
+                  },
+                  "Property": "product_category"
+                }
+              },
+              "queryRef": "gold_dm_sales_performance.product_category",
+              "nativeQueryRef": "product_category",
+              "active": true,
+              "displayName": "Categoría"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_dm_sales_performance"
+                    }
+                  },
+                  "Property": "Facturacion"
+                }
+              },
+              "queryRef": "gold_dm_sales_performance.Facturacion",
+              "nativeQueryRef": "Facturacion"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Facturación por ciudad y categoría'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

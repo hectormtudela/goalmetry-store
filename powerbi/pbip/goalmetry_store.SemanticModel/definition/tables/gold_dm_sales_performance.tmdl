@@ -1,0 +1,92 @@
+table gold_dm_sales_performance
+	lineageTag: 2547f37e-3642-59eb-a654-9e57d27d04a9
+
+	measure Facturacion = SUM(gold_dm_sales_performance[total_billed_amount])
+		formatString: #,0.00 €
+		lineageTag: 02b5ce76-a384-54bd-8cb0-0f329c256319
+
+	measure Pedidos = SUM(gold_dm_sales_performance[total_orders])
+		formatString: #,0
+		lineageTag: 6cd13022-1116-58bd-a9e0-65d939caba47
+
+	measure Unidades = SUM(gold_dm_sales_performance[total_units_sold])
+		formatString: #,0
+		lineageTag: b635a94b-38ff-5828-8b59-cc666f66fe31
+
+	measure 'Ticket Medio' = DIVIDE([Facturacion], [Pedidos])
+		formatString: #,0.00 €
+		lineageTag: 6d23647e-d316-5437-9ed1-ea47994ac927
+
+	column year_month
+		dataType: string
+		lineageTag: b47cd68a-67a6-599d-85be-9676022a27a0
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column city
+		dataType: string
+		lineageTag: 502e0c7b-70ed-5b08-8542-aa14ade387da
+		summarizeBy: none
+		sourceColumn: city
+
+	column segment
+		dataType: string
+		lineageTag: 38f0bd6b-95f9-51e8-98ef-d2e98cfc678b
+		summarizeBy: none
+		sourceColumn: segment
+
+	column club
+		dataType: string
+		lineageTag: ce9f45ce-0e84-5b29-ad30-368ea931f9f1
+		summarizeBy: none
+		sourceColumn: club
+
+	column product_category
+		dataType: string
+		lineageTag: b21d753f-f349-57ad-996c-3f715b70c166
+		summarizeBy: none
+		sourceColumn: product_category
+
+	column total_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a0df7c2-8989-5b13-bbeb-bf555ffa9503
+		summarizeBy: sum
+		sourceColumn: total_orders
+
+	column total_units_sold
+		dataType: int64
+		formatString: 0
+		lineageTag: 60d0c584-1020-58e6-afaf-f00c39b02e72
+		summarizeBy: sum
+		sourceColumn: total_units_sold
+
+	column total_gross_revenue
+		dataType: double
+		lineageTag: bc01116b-27f2-57ec-9f7d-218217b68f21
+		summarizeBy: sum
+		sourceColumn: total_gross_revenue
+
+	column total_billed_amount
+		dataType: double
+		lineageTag: d2ec3ac0-5377-5831-a0bc-8f9a44de222b
+		summarizeBy: sum
+		sourceColumn: total_billed_amount
+
+	column avg_order_ticket
+		dataType: double
+		lineageTag: c0a0b5d8-c2a8-5dda-9082-998f5f3eb4b9
+		summarizeBy: sum
+		sourceColumn: avg_order_ticket
+
+	partition gold_dm_sales_performance = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("jcpfc2htqnpuhi4kdj5ko65jq4-4p24m3g3x4zerjn4ldz5watoqy.datawarehouse.fabric.microsoft.com", "lh_goalmetry_store"),
+				    Datos = Origen{[Schema="dbo",Item="gold_dm_sales_performance"]}[Data]
+				in
+				    Datos
+
+	annotation PBI_ResultType = Exception
+

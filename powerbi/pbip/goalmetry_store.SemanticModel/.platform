@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "goalmetry_store"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "95a574b2-d653-5956-8402-fba56921cc57"
+  }
+}

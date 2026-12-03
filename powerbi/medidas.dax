@@ -1,0 +1,20 @@
+// Crear de una en una con "Nueva medida"
+
+// Ventas (excluyen CANCELLED)
+Facturacion = SUM(gold_dm_sales_performance[total_billed_amount])
+Pedidos = SUM(gold_dm_sales_performance[total_orders])
+Unidades = SUM(gold_dm_sales_performance[total_units_sold])
+Ticket Medio = DIVIDE([Facturacion], [Pedidos])
+
+// Logística
+Envios = SUM(gold_dm_logistics_sla[total_shipments])
+SLA On Time % = DIVIDE(SUM(gold_dm_logistics_sla[on_time_shipments]), [Envios])
+SLA Entregados % = CALCULATE([SLA On Time %], gold_dm_logistics_sla[delivery_status] = "DELIVERED")
+Retraso Medio Dias = DIVIDE(SUM(gold_dm_logistics_sla[total_delay_days]), [Envios])
+Coste Envio Medio = DIVIDE(SUMX(gold_dm_logistics_sla, gold_dm_logistics_sla[total_shipments] * gold_dm_logistics_sla[avg_shipping_cost]), [Envios])
+
+// Fidelización
+Clientes = DISTINCTCOUNT(gold_dm_customer_360_rfm[customer_id])
+LTV Total = SUM(gold_dm_customer_360_rfm[monetary_ltv])
+LTV Medio = DIVIDE([LTV Total], [Clientes])
+Clientes en Riesgo = CALCULATE([Clientes], gold_dm_customer_360_rfm[rfm_tier] = "At Risk / Churn")

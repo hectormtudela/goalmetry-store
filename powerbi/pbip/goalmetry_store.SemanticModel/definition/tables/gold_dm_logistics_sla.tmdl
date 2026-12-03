@@ -1,0 +1,103 @@
+table gold_dm_logistics_sla
+	lineageTag: 33218fbb-a5a2-578b-b5c4-609c8ef12de8
+
+	measure Envios = SUM(gold_dm_logistics_sla[total_shipments])
+		formatString: #,0
+		lineageTag: abad3cf7-84a8-5446-9263-1b7fce7ff567
+
+	measure 'SLA On Time %' = DIVIDE(SUM(gold_dm_logistics_sla[on_time_shipments]), [Envios])
+		formatString: 0.00 %
+		lineageTag: 0a2bcd84-c7ed-5ea8-894b-693c5ce59bd0
+
+	measure 'SLA Entregados %' = CALCULATE([SLA On Time %], gold_dm_logistics_sla[delivery_status] = "DELIVERED")
+		formatString: 0.00 %
+		lineageTag: 467aa903-7bc1-5a7e-9032-c58d32c22587
+
+	measure 'Retraso Medio Dias' = DIVIDE(SUM(gold_dm_logistics_sla[total_delay_days]), [Envios])
+		formatString: #,0.00
+		lineageTag: 095012b2-48b1-519f-ae21-5b29f483908f
+
+	measure 'Coste Envio Medio' = DIVIDE(SUMX(gold_dm_logistics_sla, gold_dm_logistics_sla[total_shipments] * gold_dm_logistics_sla[avg_shipping_cost]), [Envios])
+		formatString: #,0.00 €
+		lineageTag: a581e437-26b2-5d5b-8329-70b125ec791a
+
+	column carrier
+		dataType: string
+		lineageTag: 5ab614c2-d88d-52a0-af51-1ca5ceaee47f
+		summarizeBy: none
+		sourceColumn: carrier
+
+	column city
+		dataType: string
+		lineageTag: 5c8a4aae-921f-5d40-8aeb-17c00a60e21c
+		summarizeBy: none
+		sourceColumn: city
+
+	column delivery_status
+		dataType: string
+		lineageTag: b8f6ee9b-d98c-5c88-8013-d30d3fee911d
+		summarizeBy: none
+		sourceColumn: delivery_status
+
+	column total_shipments
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e108f59-5813-5fbc-b1dc-2c9b96b34f89
+		summarizeBy: sum
+		sourceColumn: total_shipments
+
+	column on_time_shipments
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f66be5c-831c-5c6b-92d8-257e2079c07d
+		summarizeBy: sum
+		sourceColumn: on_time_shipments
+
+	column total_delay_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 92a80ede-6c97-528a-93ea-bb9705f0f430
+		summarizeBy: sum
+		sourceColumn: total_delay_days
+
+	column avg_promised_days
+		dataType: double
+		lineageTag: 5b60f209-d01d-5af5-acf8-b88d902b11bd
+		summarizeBy: sum
+		sourceColumn: avg_promised_days
+
+	column avg_actual_days
+		dataType: double
+		lineageTag: 84162f01-ccd4-5b36-a57b-88039315e767
+		summarizeBy: sum
+		sourceColumn: avg_actual_days
+
+	column avg_delay_days
+		dataType: double
+		lineageTag: 674ee9c9-2ba4-550c-b7da-8d03f4b1d117
+		summarizeBy: sum
+		sourceColumn: avg_delay_days
+
+	column sla_on_time_pct
+		dataType: double
+		lineageTag: f186c035-af32-53db-82ca-aa35ae5aca4a
+		summarizeBy: sum
+		sourceColumn: sla_on_time_pct
+
+	column avg_shipping_cost
+		dataType: double
+		lineageTag: 86f51193-717b-56f3-9d71-6947e1018639
+		summarizeBy: sum
+		sourceColumn: avg_shipping_cost
+
+	partition gold_dm_logistics_sla = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("jcpfc2htqnpuhi4kdj5ko65jq4-4p24m3g3x4zerjn4ldz5watoqy.datawarehouse.fabric.microsoft.com", "lh_goalmetry_store"),
+				    Datos = Origen{[Schema="dbo",Item="gold_dm_logistics_sla"]}[Data]
+				in
+				    Datos
+
+	annotation PBI_ResultType = Table
+
